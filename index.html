@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marius Ciuplea - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-logo">
+            MC
+        </div>
+
+        <div class="hamburger" id="hamburger-btn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="sections">
+        
+        <section id="about" class="title-section">
+            <h1>Marius Ciuplea</h1>
+            <h4>| Junior Python Developer |</h4>
+            
+          <div class="about-description" id="about-text-container">
+                <p>
+                    Hi, I'm Marius! I created this portfolio to showcase my transition into the IT industry as a Junior Python Developer. While this website serves as my digital business card, my true focus and passion lie in backend technologies like <strong>Python</strong>, <strong>Django</strong>, and <strong>SQL</strong>.
+                </p>
+
+                <p>
+                    It all started with a simple question: <em>How does an application actually work "under the hood"?</em> To answer this, I began by teaching myself coding fundamentals online. Wanting to accelerate my learning and truly understand the logic behind the code, I enrolled in the <strong>Software Development Academy (SDA)</strong>. After an intensive 8-month bootcamp (approx. 280 hours), I gained a solid foundation in software development, guided by patient and skilled mentors.
+                </p>
+
+                <p>
+                    The highlight of this journey was my final project. It was a real challenge that tested everything I had learned, but collaborating with my peers and mentors helped me bring it to life. I was pleasantly surprised to realize how, with just a few keywords like <code>if</code>, <code>else</code>, or <code>def</code>, you can build complex systems that solve real-world problems. 
+                    <br><small>(Note: The main project featured below is a demo application).</small>
+                </p>
+
+                <p>
+                    <b>I am now looking for a role within an experienced team where I can bring value and continue to learn, as I know that what I have mastered so far is just the beginning of the vast Python ecosystem.</b>
+                </p>
+                <div class="fade-overlay"></div>
+        </div>
+        <button id="read-more-btn" class="btn-secondary read-more-toggle">Read More</button>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>My Objective</h3>
+                    <p>
+                        To leverage my skills in Python and Django to contribute to a dynamic development team. 
+                        I am eager to learn from experienced mentors, tackle real-world challenges, and grow into a Full-Stack Developer role.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Education & Courses</h3>
+                    <ul class="education-list">
+                        <li>
+                            <strong>Software Development Academy (SDA) </strong>
+                            <span> Graduated from the course Python from Scratch</span>
+                        </li>
+                        <div class="cv-container">
+                            <a href="Certificate_Marius_Florin_Ciuplea.pdf" target="_blank" class="btn primary cv-btn">Download Certificate</a>
+                        </div>
+
+                    </ul>
+                </div>
+            </div>
+
+            <section class="skill-section">
+                <div class="hard-skills">
+                    <h2>Hard Skills</h2>
+                    <div class="skills-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">HTML5 & CSS3</span>
+                        <span class="skill-tag">SQL / MySQL</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                    </div>
+                </div>
+
+                <div class="soft-skills">
+                    <h2>Soft Skills</h2>
+                    <div class="skills-container">
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Teamwork</span>
+                        <span class="skill-tag">Multitasking</span>
+                        <span class="skill-tag">Empathy</span>
+                        <span class="skill-tag">Detail Oriented</span>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+
+        <section id="projects" class="projects-section">
+            <h2 class="section-title">My Projects</h2>
+
+            <div class="project-card">
+                
+                <div class="project-image">
+                    <img src="/images/ss-modelsclass.png" alt="Car Configurator Screenshot">
+                </div>
+
+                <div class="project-info">
+                    <h3>Car Configurator – Django Web App</h3>
+                    <p>The Car Configurator is a full-stack Django web application that allows 
+                        users to configure and customize a car before requesting a personalized offer.</p>
+                    
+                    <div class="skills-container project-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">SQLite</span>
+                    </div>
+
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="filename">models.py</span>
+                        </div>
+            <pre><code>class CarModel(models.Model):
+            company_name = models.CharField(max_length=200)
+            model_name = models.CharField(max_length=200)
+            created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+            base_price = models.DecimalField(max_digits=10, decimal_places=2)
+            
+            def __str__(self):
+                return f"{self.company_name} - {self.model_name}"</code></pre>
+                    </div>
+
+                    <div class="project-buttons">
+                        <a href="https://github.com/marius-ciuplea/git_django_car_configurator" class="btn primary" target="_blank">GitHub Repo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="contact-section" id="contact">
+            <div class="contact-content">
+                <h2 class="section-title">Let's Work Together</h2>
+                <p>
+                    I'm open to new opportunities and look forward to working on exciting projects. Feel free to reach out if you have a question or just want to connect!
+                </p>
+                
+                <div class="contact-buttons">
+                    <a href="mailto:mariusciuplea19@gmail.com" class="btn contact-btn email-btn">
+                        Send an Email
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/mariusciuplea/" target="_blank" class="btn contact-btn linkedin-btn">
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/marius-ciuplea" target="_blank" class="btn contact-btn github-btn">
+                        GitHub
+                    </a>
+                </div>
+                <div class="cv-container">
+                    <a href="Marius_Ciuplea_CV_Personal.pdf" target="_blank" class="btn primary cv-btn">Download Resume</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; <span id="current-year"></span> Marius Ciuplea. Built with HTML, CSS & JS.</p>
+        </footer>
+
+    </div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

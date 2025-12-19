@@ -1,0 +1,352 @@
+:root {
+    /* --- PALETA DE CULORI --- */
+    --c-light-grey:   #CAD2C5;
+    --c-sage-green:   #84A98C;
+    --c-mid-green:    #52796F;
+    --c-dark-green:   #354F52;
+    --c-charcoal:     #2F3E46;
+    --c-white:        #ffffff;
+
+    /* --- LOGICĂ --- */
+    --text-main:      var(--c-charcoal);
+    --text-heading:   var(--c-dark-green);
+    --text-light:     var(--c-light-grey);
+    --bg-body:        var(--c-white);
+    --bg-hero:        var(--c-charcoal);
+    --bg-navbar:      var(--c-charcoal);
+    --accent-main:    var(--c-mid-green);
+    --accent-hover:   var(--c-sage-green);
+}
+
+/* --- SETĂRI GENERALE --- */
+html {
+    overflow-x: hidden;
+    /* NU mai folosim scroll-padding-top aici, se ocupă JS-ul */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-body);
+    overflow-x: hidden;
+}
+
+p {
+    color: var(--text-main);
+}
+
+/* --- NAVBAR --- */
+nav {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    
+    background-color: var(--bg-navbar);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px; 
+    z-index: 1000;
+    box-sizing: border-box;
+    
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(to right, transparent, var(--c-light-grey), transparent) 1;
+    
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-hidden {
+    transform: translateY(-100%);
+}
+
+.nav-logo {
+    color: var(--text-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    background-color: var(--c-mid-green);
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--c-light-grey);
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: var(--c-sage-green);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--c-white);
+    border-radius: 2px;
+}
+
+
+/* --- SECTIONS (FULL SCREEN LOGIC) --- */
+.title-section, 
+.projects-section, 
+.contact-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    
+    /* PADDING DE SIGURANȚĂ (Mai mic, ca să nu lase goluri mari) */
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* ABOUT SECTION (Padding mai mare sus pentru că e prima) */
+.title-section {
+    align-items: center;
+    text-align: center;
+    background-color: var(--bg-hero);
+    color: var(--text-light);
+    padding-top: 120px; /* Doar aici e nevoie de spațiu extra */
+}
+
+.title-section h4 { margin: 0; padding: 0; color: var(--c-sage-green); }
+.title-section p { max-width: 1200px; color: var(--text-light); margin-bottom: 15px;}
+
+/* --- ABOUT GRID --- */
+
+.about-description {
+    position: relative;
+    /* Lăsăm înălțimea automată pe desktop */
+    height: auto; 
+    overflow: visible;
+}
+
+.read-more-toggle {
+    display: none; /* Ascuns pe desktop */
+}
+
+.fade-overlay {
+    display: none; /* Fără efect de fade pe desktop */
+}
+
+
+.about-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px auto; 
+    width: 100%;
+    max-width: 1000px;
+    text-align: left;
+}
+
+.about-card {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.about-card h3 {
+    color: var(--c-sage-green);
+    margin-top: 0;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--c-mid-green);
+    padding-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.about-card p { font-size: 0.95rem; line-height: 1.7; color: var(--c-light-grey); margin: 0; }
+.education-list { list-style: none; padding: 0; margin: 0; }
+.education-list li { margin-bottom: 15px; display: flex; flex-direction: column; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 10px; }
+.education-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.education-list strong { color: var(--c-white); }
+.education-list span { color: var(--c-sage-green); font-size: 0.9rem; font-style: italic; }
+
+.cv-container { margin-top: 40px; margin-bottom: 60px; }
+.cv-btn { padding: 12px 35px; font-size: 1.1rem; border: 2px solid var(--accent-main); letter-spacing: 1px; }
+.cv-btn:hover { background-color: transparent; color: var(--accent-main); }
+
+
+/* SKILLS */
+.skill-section {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    width: 100%;
+    margin-top: 20px;
+    align-items: flex-start;
+}
+
+.hard-skills, .soft-skills { width: 45%; text-align: center; }
+.hard-skills h2, .soft-skills h2 { color: var(--c-sage-green); margin-bottom: 25px; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px; }
+.skills-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.skill-tag { background-color: rgba(82, 121, 111, 0.2); color: var(--c-white); padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 600; border: 1px solid var(--c-mid-green); transition: all 0.3s ease; cursor: default; }
+.skill-tag:hover { background-color: var(--c-sage-green); color: var(--c-charcoal); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(132, 169, 140, 0.4); }
+
+/* --- PROJECTS --- */
+.projects-section { background-color: var(--bg-hero); color: var(--text-light); }
+.section-title { text-align: center; color: var(--text-light); font-size: 2rem; padding-bottom: 10px; margin: 0 0 60px 0; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid var(--accent-main); align-self: center; }
+
+.project-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.project-image { flex: 1; height: 350px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); border-radius: 10px; overflow: hidden; }
+.project-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s ease; display: block; }
+.project-image:hover img { transform: scale(1.02); }
+.project-info { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+.project-info h3 { font-size: 1.8rem; color: var(--c-white); margin: 0; }
+.project-info p { color: var(--c-light-grey); }
+.project-tags { justify-content: flex-start; }
+
+.code-window { background-color: #1e1e1e; border: 1px solid #333; padding: 0; overflow: hidden; font-family: 'Courier New', Courier, monospace; box-shadow: 0 4px 6px rgba(0,0,0,0.3); margin: 10px 0 20px 0; border-radius: 6px; border: 1px solid var(--c-dark-green); }
+.window-header { background-color: rgba(255,255,255,0.1); padding: 8px 12px; }
+.filename { color: var(--c-light-grey); font-size: 12px; margin-left: 0; font-family: sans-serif; }
+.code-window pre { margin: 0; padding: 15px; color: #e0e0e0; font-size: 13px; line-height: 1.4; overflow-x: auto; }
+.project-buttons { display: flex; gap: 15px; }
+.btn { padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-block; }
+.btn.primary { background-color: var(--accent-main); color: white; }
+.btn.primary:hover { background-color: var(--accent-hover); }
+
+/* --- CONTACT --- */
+.contact-section { background-color: var(--c-dark-green); color: var(--c-white); align-items: center; }
+.contact-content { max-width: 700px; text-align: center; }
+.contact-content p { color: var(--c-light-grey); font-size: 1.1rem; margin-bottom: 40px; }
+.contact-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.contact-btn { padding: 15px 40px; font-size: 16px; border-radius: 50px; border: 2px solid transparent; }
+.email-btn { background-color: var(--accent-main); color: white; box-shadow: 0 5px 15px rgba(82, 121, 111, 0.4); }
+.email-btn:hover { background-color: var(--accent-hover); transform: translateY(-3px); }
+.linkedin-btn, .github-btn { background-color: transparent; border: 2px solid var(--c-sage-green); color: var(--c-sage-green); }
+.linkedin-btn:hover, .github-btn:hover { background-color: var(--c-sage-green); color: var(--c-charcoal); transform: translateY(-3px); }
+footer { background-color: #1a2429; color: var(--c-light-grey); text-align: center; padding: 20px 0; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+/* --- MOBILE QUERY --- */
+@media screen and (max-width: 768px) {
+    .title-section, .projects-section, .contact-section {
+        min-height: auto; 
+        height: auto;
+        padding: 60px 20px;
+        justify-content: flex-start;
+    }
+    nav { padding: 15px 20px; }
+    .hamburger { display: block; }
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .nav-links {
+        position: absolute; top: 100%; left: -100%; flex-direction: column;
+        background-color: var(--bg-navbar); width: 100%; text-align: center;
+        padding: 20px 0; gap: 20px; transition: 0.3s ease-in-out;
+        border-top: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 10px rgba(0,0,0,0.2);
+    }
+    .nav-links.active { left: 0; }
+
+    .about-grid { flex-direction: column; gap: 20px; margin: 30px 0; width: 100%; }
+
+    .about-description {
+        max-height: 250px; /* Arată doar primii 250px (aprox 1-2 paragrafe) */
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out; /* Animație fină la deschidere */
+        margin-bottom: 20px;
+    }
+
+    .about-description.expanded {
+        max-height: 1500px; /* O valoare mare arbitrară ca să încapă tot textul */
+    }
+
+    .read-more-toggle {
+        display: inline-block;
+        margin-top: -10px;
+        margin-bottom: 30px;
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid var(--c-sage-green);
+        color: var(--c-sage-green);
+        font-size: 0.9rem;
+        padding: 8px 20px;
+    }
+    
+    .read-more-toggle:hover {
+        background: var(--c-sage-green);
+        color: var(--c-charcoal);
+    }
+
+    /* Efectul de ceață (Fade) la baza textului */
+    .fade-overlay {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 80px;
+        /* Gradient de la transparent la culoarea fundalului tău (--bg-hero) */
+        /* IMPORTANT: Asigură-te că --bg-hero e definit corect sau pune codul hex #2F3E46 */
+        background: linear-gradient(to bottom, transparent, var(--bg-hero));
+        pointer-events: none; /* Să poți da click prin el dacă e nevoie */
+        transition: opacity 0.3s;
+    }
+
+    /* Când e deschis, ascundem ceața */
+    .about-description.expanded .fade-overlay {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .skill-section { flex-direction: column; gap: 40px; }
+    .hard-skills, .soft-skills { width: 100%; }
+
+    .project-card {
+        display: flex; flex-direction: column-reverse; gap: 20px; padding: 20px;
+        width: 100%; box-sizing: border-box; max-width: 100%; margin: 0 0 40px 0;
+    }
+    .project-info { width: 100%; text-align: center; }
+    .project-image { width: 100%; height: auto; flex: none; aspect-ratio: auto; margin-top: 10px; }
+    .project-image img { width: 100%; height: auto; display: block; }
+    .project-tags { justify-content: center; }
+    .project-buttons { flex-direction: column; width: 100%; }
+    .btn { width: 100%; text-align: center; box-sizing: border-box; }
+    .contact-buttons { flex-direction: column; width: 100%; }
+    .contact-btn { width: 100%; box-sizing: border-box; }
+}
